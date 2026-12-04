@@ -49,7 +49,7 @@ ETIQUETAS = {
     "housing": {"no": "No", "yes": "Sí"},
     "loan": {"no": "No", "yes": "Sí"},
     "contact": {
-        "cellular": "Teléfono móvil",
+        "celular": "Teléfono móvil",
         "telephone": "Teléfono fijo",
         "unknown": "No informado",
     },
