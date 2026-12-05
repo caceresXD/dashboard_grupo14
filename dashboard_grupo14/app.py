@@ -15,9 +15,10 @@ from utilidades import calcular_metricas, curva_ganancia, validar_registros
 
 BASE = Path(__file__).parent
 AZUL, GRIS, ROJO = "#1f5f8b", "#9aa5b1", "#c0392b"
-PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False}
+PLOTLY_CONFIG = {"displayModeBar": False, "staticPlot": True, "scrollZoom": False, "doubleClick": False}
 
 st.set_page_config(page_title="¿A quién llamar primero? | Grupo 14", page_icon="📞", layout="wide")
+st.markdown("<style>.modebar, [data-testid=\"StyledFullScreenButton\"] {display: none !important;}</style>", unsafe_allow_html=True)
 
 # Etiquetas 100 % en español (los valores internos para el modelo se mantienen intactos)
 ETIQUETAS = {
