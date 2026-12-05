@@ -163,7 +163,7 @@ def matriz_fig(matriz, titulo):
         x=["Predicho: no priorizar", "Predicho: llamar"],
         y=["Real: no suscribe", "Real: sí suscribe"],
         text_auto=",d",
-        color_continuous_scale="Blues",
+       color_continuous_scale=[[0.0, "#93c5fd"], [0.35, "#2563eb"], [1.0, "#1e3a8a"]],
         aspect="auto",
     )
     fig.update_layout(
