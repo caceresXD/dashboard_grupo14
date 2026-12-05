@@ -1,4 +1,4 @@
-# [C1-14] Variables nuevas propuestas con ayuda de IA — Grupo 14
+# [C1-14] Variables nuevas del requisito 3.4 — Grupo 14
 # Este archivo debe estar junto a app.py en el repositorio del dashboard.
 import numpy as np
 import pandas as pd

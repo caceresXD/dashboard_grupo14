@@ -271,7 +271,7 @@ with t2:
     with a:
         st.plotly_chart(
             matriz_fig(M["matriz_confusion"]["valores"], f"Matriz de confusión en prueba (n = {M['n_test']:,})".replace(",", ".")),
-            use_container_width=True, config=PLOTLY_CONFIG,
+            width="stretch", config=PLOTLY_CONFIG,
         )
         st.caption(
             "**Verdaderos positivos (864):** suscriptores correctamente priorizados. "
@@ -292,7 +292,7 @@ with t2:
             yaxis_title="",
             margin=dict(t=55, b=20),
         )
-        st.plotly_chart(bloquear_grafico(fig), use_container_width=True, config=PLOTLY_CONFIG)
+        st.plotly_chart(bloquear_grafico(fig), width="stretch", config=PLOTLY_CONFIG)
         st.caption(
             "Las variables más influyentes son el resultado previo, el medio de contacto, el mes y los días desde "
             "el último contacto. El mes y el medio reflejan la operación de la campaña más que rasgos del cliente."
@@ -323,8 +323,10 @@ with t3:
     )
     c1, c2 = st.columns([1, 2])
     with c1:
-        umbral = st.slider(
-            "Umbral de probabilidad para llamar", 0.05, 0.95, float(round(UMBRAL, 2)), 0.01,
+        opciones_umbral = sorted({round(0.05 + 0.01 * i, 2) for i in range(91)} | {UMBRAL})
+        umbral = st.select_slider(
+            "Umbral de probabilidad para llamar", options=opciones_umbral, value=UMBRAL,
+            format_func=lambda v: (f"{v:.4f} (oficial)" if v == UMBRAL else f"{v:.2f}").replace(".", ","),
             help="Se prioriza a los clientes con probabilidad ≥ umbral. Bajarlo aumenta la cobertura, pero suma llamadas sin venta.",
         )
     with c2:
@@ -374,7 +376,7 @@ with t3:
         with g1:
             st.plotly_chart(
                 matriz_fig(m["matriz"], f"Matriz de confusión del segmento (umbral {f3(umbral)})"),
-                use_container_width=True, config=PLOTLY_CONFIG,
+                width="stretch", config=PLOTLY_CONFIG,
             )
         with g2:
             df_plot = df.assign(resultado_es=df["y"].map({"no": "No suscribe", "yes": "Sí suscribe"}))
@@ -386,7 +388,7 @@ with t3:
             )
             fig.add_vline(x=umbral, line_dash="dash", line_color=ROJO, annotation_text="Umbral")
             fig.update_layout(yaxis_title="Cantidad de clientes", margin=dict(t=55, b=20))
-            st.plotly_chart(bloquear_grafico(fig), use_container_width=True, config=PLOTLY_CONFIG)
+            st.plotly_chart(bloquear_grafico(fig), width="stretch", config=PLOTLY_CONFIG)
 
         if m["positivos"] > 0:
             llam, capt = curva_ganancia(y_bool, df["proba_yes"].to_numpy())
@@ -405,7 +407,7 @@ with t3:
                 yaxis_title="Suscriptores captados (%)",
                 margin=dict(t=55, b=20),
             )
-            st.plotly_chart(bloquear_grafico(fig), use_container_width=True, config=PLOTLY_CONFIG)
+            st.plotly_chart(bloquear_grafico(fig), width="stretch", config=PLOTLY_CONFIG)
             st.caption("Cuanto más arriba de la línea punteada se ubique la curva azul, mayor ganancia entrega el ordenamiento del modelo.")
 
 # ---------------------------------------------------------------- 4. Nuevos registros
